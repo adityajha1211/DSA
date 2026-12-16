@@ -1,24 +1,38 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        List<List<Integer>> jha = new ArrayList<>();
-        int n = nums.length;
         Arrays.sort(nums);
+        List<List<Integer>> result = new ArrayList<>();
+        int n = nums.length;
 
-        for(int i = 0;i<n-2;i++){
-            if(i>0 && nums[i]==nums[i-1]) continue;
-            int l = i+1;
-            int j = n-1;
-            while(l<j){
-                int sum = nums[i]+nums[l]+nums[j];
-                if(sum==0){
-                    jha.add(Arrays.asList(nums[i],nums[l],nums[j]));
-                    while(l<j && nums[l]==nums[l-1]) l++;
-                     while(l<j && nums[j]==nums[j-1]) j--;
+        for (int i = 0; i < n - 2; i++) {
+            // Since the array is sorted, no triplet can sum to 0 if nums[i] > 0
+            if (nums[i] > 0) break;
+
+            // Skip duplicate values for the first element
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+
+            int left = i + 1;
+            int right = n - 1;
+
+            while (left < right) {
+                int sum = nums[i] + nums[left] + nums[right];
+
+                if (sum < 0) {
+                    left++;
+                } else if (sum > 0) {
+                    right--;
+                } else {
+                    result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+
+                    // Skip duplicate values for the second and third elements
+                    while (left < right && nums[left] == nums[left + 1]) left++;
+                    while (left < right && nums[right] == nums[right - 1]) right--;
+
+                    left++;
+                    right--;
                 }
-                if(sum<0) l++;
-                else j--;
             }
         }
-        return jha;
+        return result;
     }
 }
